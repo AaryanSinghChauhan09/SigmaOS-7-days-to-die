@@ -2,6 +2,8 @@
 name = "sigmaos_7_days_to_die"
 version = "0.1.0"
 edition = "2021"
+license = "GPL-3.0-or-later"
+description = "SigmaOS 7-days-to-die component"
 
 [lib]
 name = "sigmaos_7_days_to_die"
