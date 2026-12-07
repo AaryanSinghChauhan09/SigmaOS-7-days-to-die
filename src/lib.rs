@@ -7,7 +7,7 @@ use std::collections::BTreeMap;
 use std::fmt;
 
 /// Game resource.
-#[derive(Debug, Clone, PartialEq, Eq)]
+#[derive(Debug, Clone, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
 pub struct GameResource {
     pub id: String,
     pub name: String,
@@ -33,6 +33,7 @@ impl fmt::Display for GameError {
 impl std::error::Error for GameError {}
 
 /// Survival game manager.
+#[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
 pub struct SurvivalGame {
     pub name: String,
     resources: BTreeMap<String, GameResource>,
@@ -74,6 +75,39 @@ impl SurvivalGame {
 
     pub fn advance_day(&mut self) {
         self.day += 1;
+    }
+}
+
+impl SurvivalGame {
+    /// Persist game state as JSON.
+    pub fn save_to(&self, path: &std::path::Path) -> std::io::Result<()> {
+        let text = serde_json::to_string_pretty(self)
+            .map_err(|e| std::io::Error::new(std::io::ErrorKind::InvalidData, e))?;
+        std::fs::write(path, text)
+    }
+
+    /// Load game state written by [`Self::save_to`].
+    pub fn load_from(path: &std::path::Path) -> Result<Self, String> {
+        let text = std::fs::read_to_string(path).map_err(|e| e.to_string())?;
+        serde_json::from_str(&text).map_err(|e| e.to_string())
+    }
+
+    /// Iterate resources in id order.
+    pub fn resources(&self) -> impl Iterator<Item = &GameResource> {
+        self.resources.values()
+    }
+
+    /// Spend `qty` of a resource; fails if missing or insufficient.
+    pub fn spend(&mut self, id: &str, qty: u32) -> Result<u32, String> {
+        let r = self
+            .resources
+            .get_mut(id)
+            .ok_or_else(|| format!("no resource {id}"))?;
+        if r.quantity < qty {
+            return Err(format!("{} has {} < {}", id, r.quantity, qty));
+        }
+        r.quantity -= qty;
+        Ok(r.quantity)
     }
 }
 
