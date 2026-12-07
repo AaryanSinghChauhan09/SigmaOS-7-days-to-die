@@ -49,7 +49,9 @@ impl SurvivalGame {
     }
 
     pub fn add_resource(&mut self, resource: GameResource) -> Result<(), GameError> {
-        if resource.name.trim().is_empty() { return Err(GameError::EmptyName); }
+        if resource.name.trim().is_empty() {
+            return Err(GameError::EmptyName);
+        }
         let id = resource.id.clone();
         if self.resources.contains_key(&id) {
             return Err(GameError::DuplicateResource(id.clone()));
@@ -58,13 +60,21 @@ impl SurvivalGame {
         Ok(())
     }
 
-    pub fn resource_count(&self) -> usize { self.resources.len() }
+    pub fn resource_count(&self) -> usize {
+        self.resources.len()
+    }
 
-    pub fn get_resource(&self, id: &str) -> Option<&GameResource> { self.resources.get(id) }
+    pub fn get_resource(&self, id: &str) -> Option<&GameResource> {
+        self.resources.get(id)
+    }
 
-    pub fn current_day(&self) -> u32 { self.day }
+    pub fn current_day(&self) -> u32 {
+        self.day
+    }
 
-    pub fn advance_day(&mut self) { self.day += 1; }
+    pub fn advance_day(&mut self) {
+        self.day += 1;
+    }
 }
 
 #[cfg(test)]
@@ -82,7 +92,12 @@ mod tests {
     #[test]
     fn test_add_resource_aaa() {
         let mut g = SurvivalGame::new("My Game");
-        let r = GameResource { id: "r1".into(), name: "food".into(), resource_type: "consumable".into(), quantity: 10 };
+        let r = GameResource {
+            id: "r1".into(),
+            name: "food".into(),
+            resource_type: "consumable".into(),
+            quantity: 10,
+        };
         g.add_resource(r).unwrap();
         assert_eq!(g.resource_count(), 1);
     }
@@ -90,16 +105,31 @@ mod tests {
     #[test]
     fn test_empty_name_rejected_aaa() {
         let mut g = SurvivalGame::new("My Game");
-        let r = GameResource { id: "x".into(), name: "".into(), resource_type: "a".into(), quantity: 1 };
+        let r = GameResource {
+            id: "x".into(),
+            name: "".into(),
+            resource_type: "a".into(),
+            quantity: 1,
+        };
         assert!(g.add_resource(r).is_err());
     }
 
     #[test]
     fn test_duplicate_rejected_aaa() {
         let mut g = SurvivalGame::new("My Game");
-        let r = GameResource { id: "x".into(), name: "X".into(), resource_type: "a".into(), quantity: 1 };
+        let r = GameResource {
+            id: "x".into(),
+            name: "X".into(),
+            resource_type: "a".into(),
+            quantity: 1,
+        };
         g.add_resource(r).unwrap();
-        let r2 = GameResource { id: "x".into(), name: "X".into(), resource_type: "a".into(), quantity: 1 };
+        let r2 = GameResource {
+            id: "x".into(),
+            name: "X".into(),
+            resource_type: "a".into(),
+            quantity: 1,
+        };
         assert!(g.add_resource(r2).is_err());
     }
 }
