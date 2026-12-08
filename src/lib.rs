@@ -1,3 +1,4 @@
+#![forbid(unsafe_code)]
 //! SigmaOS-7-days-to-die: survival game model.
 //!
 //! Real implementation: resources, day cycle, and validation.

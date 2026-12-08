@@ -1,3 +1,4 @@
+#![forbid(unsafe_code)]
 //! sigmaos-7-days-to-die — survival game CLI.
 //!
 //! Commands:
