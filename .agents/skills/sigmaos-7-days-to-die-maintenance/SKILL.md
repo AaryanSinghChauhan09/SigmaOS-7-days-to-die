@@ -1,6 +1,6 @@
 ---
 name: sigmaos-7-days-to-die-maintenance
-description: Maintain SigmaOS-7-days-to-die (system): No GitHub description is set; component scope remains unclassified.
+description: "Maintain SigmaOS-7-days-to-die (system): No GitHub description is set; component scope remains unclassified."
 ---
 
 # SigmaOS-7-days-to-die Maintenance & Parity Skill
