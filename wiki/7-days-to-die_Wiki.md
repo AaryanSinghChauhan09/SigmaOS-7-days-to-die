@@ -4,7 +4,7 @@ Survival game model
 
 ## Component contract
 
-- **Provides:** component
+- **Provides:** `sigmaos-7-days-to-die`
 - **Maturity:** Implemented
 - **Language:** rust
 
