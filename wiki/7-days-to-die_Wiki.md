@@ -1,6 +1,6 @@
 # SigmaOS-7-days-to-die Component Wiki
 
-No GitHub description is set; component scope remains unclassified
+Survival game model
 
 ## Component contract
 
