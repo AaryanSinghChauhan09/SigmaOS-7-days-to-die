@@ -7,17 +7,17 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 ## Current working status
 
 - **Component:** SigmaOS-7-days-to-die
-- **Description:** No GitHub description is set; component scope remains unclassified.
+- **Description:** Survival game model
 - **Implementation:** Rust crate — 2 source file(s), ~372 LOC
 - **Language:** rust · **Maturity:** Implemented
 - **Tests:** `tests/` present · **CI workflows:** 2
-- **Last commit:** docs(readme): real description from crate docs (was placeholder) (2026-12-20)
+- **Last commit:** docs(readme): regenerate from component state + real CLI usage (2026-12-21)
 - **Working tree:** clean
 
 ## Connection status
 
 - **Origin:** https://github.com/AaryanSinghChauhan09/SigmaOS-7-days-to-die.git
-- **Unpushed commits:** 1
+- **Unpushed commits:** 0
 - **Registry:** declared in COMPONENTS.toml
 - **Interconnect:** `tools-sigmaos.sh` present
 - **Provides:** component
