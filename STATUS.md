@@ -4,7 +4,7 @@
 
 ## 1. Current Working Status
 
-- **Description:** Survival game model.
+- **Description:** Survival game model
 - **Working State:** **Implemented & Tested**
 - **Component Metadata:** Name `SigmaOS-7-days-to-die` · Version `0.1.0` · Kind `game_engine` · Category `Games`
 - **Declared Maturity:** `Implemented` | **Active Registry (`COMPONENTS-ACTIVE.toml`):** No
