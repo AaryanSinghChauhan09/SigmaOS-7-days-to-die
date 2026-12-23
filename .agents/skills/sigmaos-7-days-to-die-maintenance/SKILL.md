@@ -20,7 +20,7 @@ Use this skill whenever modifying `SigmaOS-7-days-to-die` code, tests, manifests
 | **Language** | rust |
 | **License** | GPL-3.0-or-later |
 | **Tier** | Tier 2 |
-| **Provides** | "component" |
+| **Provides** | "sigmaos-7-days-to-die" |
 | **Depends on** | None declared |
 
 ## 2. Current Status
